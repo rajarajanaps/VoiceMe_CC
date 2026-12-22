@@ -88,6 +88,17 @@ button:focus-visible{outline:3px solid var(--accent)}
 .english,.tamil{font-size:min(19cqw,17cqh,38px);line-height:1.2}
 .tamil{font-weight:600}
 .pic{font-size:min(38cqw,32cqh);margin-bottom:2cqh}
+.slot{border:2px dashed var(--line);background:transparent}
+.page{display:none;flex-direction:column;height:100dvh;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
+#warn{color:var(--negative);font-size:24px;font-weight:700;text-align:center;min-height:34px}
+#painGrid{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}
+@media(orientation:landscape){#painGrid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}}
+#painGrid .ic{height:1.4em}
+#painGrid .pic{font-size:min(36cqw,34cqh)}
+#prompt{font-size:14dvh;text-align:center;margin:2dvh 0;line-height:1.2}
+#choices{display:flex;flex-direction:column;align-items:center;gap:3dvh}
+#choices button{width:min(70vw,420px);height:25dvh;font-size:16dvh}
+#choices button.right{border:6px solid var(--positive)}
 </style>
 
 </head>
@@ -102,11 +113,11 @@ button:focus-visible{outline:3px solid var(--accent)}
 
 <div id="mainScreen">
 <div class="top"><div id="banner"><div id="clock"><span id="time"></span><div><div id="dateEn"></div><div id="dateTa" class="tamil-date" lang="ta"></div></div></div>
-<div id="said" aria-live="polite" hidden><div id="sayTa" lang="ta"></div><div id="sayEn"></div></div></div>
+</div>
 <button id="themeButton" type="button"><span class="moon"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M227.89,147.89A96,96,0,1,1,108.11,28.11,96.09,96.09,0,0,0,227.89,147.89Z" opacity="0.2"/><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>Dark</span><span class="sun"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>Light</span></button></div>
 <div id="buttonGrid">
 <button class="tile care" data-say="எனக்கு தாகமாக இருக்கிறது"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M195.2,72,176.85,225A8,8,0,0,1,168.9,232H87.1A8,8,0,0,1,79.15,225L60.8,72Z" opacity="0.2"/><path d="M206,26.69A8,8,0,0,0,200,24H56a8,8,0,0,0-7.94,9l23.15,193A16,16,0,0,0,87.1,240h81.8a16,16,0,0,0,15.89-14.09L207.94,33A8,8,0,0,0,206,26.69ZM191,40,188.1,64H67.9L65,40ZM168.9,224H87.1L69.82,80H186.18Z"/></svg></span><span class="english">Thirsty</span><span class="tamil" lang="ta">தாகம்</span></button>
-<button class="tile urgent" data-say="எனக்கு வலி இருக்கிறது"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M206.63,94.63,173.25,128,128,82.75l33.37-33.38a32,32,0,0,1,45.26,45.26ZM49.37,161.37a32,32,0,0,0,45.26,45.26L128,173.25,82.75,128ZM82.75,128,128,82.75,94.63,49.37A32,32,0,0,0,49.37,94.63Zm90.5,0L128,173.25l33.37,33.38a32,32,0,0,0,45.26-45.26Z" opacity="0.2"/><path d="M184.57,128l27.71-27.72a40,40,0,1,0-56.56-56.56L128,71.43,100.28,43.72a40,40,0,1,0-56.56,56.56L71.43,128,43.72,155.72a40,40,0,1,0,56.56,56.56L128,184.57l27.72,27.71a40,40,0,1,0,56.56-56.56ZM167,55A24,24,0,1,1,201,89l-27.72,27.72L139.31,82.75Zm-5.09,73L128,161.94,94.06,128,128,94.06ZM55,89h0A24,24,0,1,1,89,55l27.72,27.72L82.75,116.69ZM89,201A24,24,0,1,1,55,167l27.72-27.72,33.94,33.94Zm112,0A24,24,0,0,1,167,201l-27.72-27.72,33.94-33.94L201,167A24,24,0,0,1,201,201Zm-85-73a12,12,0,1,1,12,12A12,12,0,0,1,116,128Z"/></svg></span><span class="english">Pain</span><span class="tamil" lang="ta">வலிக்கிறது</span></button>
+<button id="painTile" class="tile urgent" data-say="எனக்கு வலி இருக்கிறது"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M206.63,94.63,173.25,128,128,82.75l33.37-33.38a32,32,0,0,1,45.26,45.26ZM49.37,161.37a32,32,0,0,0,45.26,45.26L128,173.25,82.75,128ZM82.75,128,128,82.75,94.63,49.37A32,32,0,0,0,49.37,94.63Zm90.5,0L128,173.25l33.37,33.38a32,32,0,0,0,45.26-45.26Z" opacity="0.2"/><path d="M184.57,128l27.71-27.72a40,40,0,1,0-56.56-56.56L128,71.43,100.28,43.72a40,40,0,1,0-56.56,56.56L71.43,128,43.72,155.72a40,40,0,1,0,56.56,56.56L128,184.57l27.72,27.71a40,40,0,1,0,56.56-56.56ZM167,55A24,24,0,1,1,201,89l-27.72,27.72L139.31,82.75Zm-5.09,73L128,161.94,94.06,128,128,94.06ZM55,89h0A24,24,0,1,1,89,55l27.72,27.72L82.75,116.69ZM89,201A24,24,0,1,1,55,167l27.72-27.72,33.94,33.94Zm112,0A24,24,0,0,1,167,201l-27.72-27.72,33.94-33.94L201,167A24,24,0,0,1,201,201Zm-85-73a12,12,0,1,1,12,12A12,12,0,0,1,116,128Z"/></svg></span><span class="english">Pain</span><span class="tamil" lang="ta">வலிக்கிறது</span></button>
 <button class="tile care" data-say="எனக்கு கழிப்பறைக்கு போக வேண்டும்"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M167.92,222.87A8,8,0,0,1,160,232H96a8,8,0,0,1-7.92-9.13l4.34-30.36h0a88.21,88.21,0,0,0,71.14,0h0ZM184,32H72a8,8,0,0,0-8,8v72H192V40A8,8,0,0,0,184,32Z" opacity="0.2"/><path d="M120,64a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h16A8,8,0,0,1,120,64Zm52.32,133.14,3.52,24.6A16,16,0,0,1,160,240H96a16,16,0,0,1-15.84-18.26l3.52-24.6A96.09,96.09,0,0,1,32,112a8,8,0,0,1,8-8H56V40A16,16,0,0,1,72,24H184a16,16,0,0,1,16,16v64h16a8,8,0,0,1,8,8A96.09,96.09,0,0,1,172.32,197.14ZM72,104H184V40H72Zm85.07,99.5a96.15,96.15,0,0,1-58.14,0L96,224h64ZM207.6,120H48.4a80,80,0,0,0,159.2,0Z"/></svg></span><span class="english">Toilet</span><span class="tamil" lang="ta">கழிப்பறை</span></button>
 <button class="tile care" data-say="எனக்கு பசிக்கிறது"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,112a96,96,0,0,1-56,87.3V208a8,8,0,0,1-8,8H96a8,8,0,0,1-8-8v-8.7A96,96,0,0,1,32,112Z" opacity="0.2"/><path d="M224,104h-8.37a88,88,0,0,0-175.26,0H32a8,8,0,0,0-8,8,104.35,104.35,0,0,0,56,92.28V208a16,16,0,0,0,16,16h64a16,16,0,0,0,16-16v-3.72A104.35,104.35,0,0,0,232,112,8,8,0,0,0,224,104ZM173.48,56.23q2.75,2.25,5.27,4.75a87.92,87.92,0,0,0-49.15,43H100.1A72.26,72.26,0,0,1,168,56C169.83,56,171.66,56.09,173.48,56.23Zm15.91,18.2A71.45,71.45,0,0,1,199.54,104H148.12A71.84,71.84,0,0,1,189.39,74.43ZM128,40a71.87,71.87,0,0,1,19,2.57A88.36,88.36,0,0,0,83.33,104H56.46A72.08,72.08,0,0,1,128,40Zm36.66,152A8,8,0,0,0,160,199.3V208H96v-8.7A8,8,0,0,0,91.34,192a88.29,88.29,0,0,1-51-72H215.63A88.29,88.29,0,0,1,164.66,192Z"/></svg></span><span class="english">Hungry</span><span class="tamil" lang="ta">பசிக்கிறது</span></button>
 <button class="tile comfort" data-say="எனக்கு சூடாக இருக்கிறது"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M152,138V48a32,32,0,0,0-64,0v90a56,56,0,1,0,64,0Zm-32,70a24,24,0,1,1,24-24A24,24,0,0,1,120,208Z" opacity="0.2"/><path d="M128,153V48a8,8,0,0,0-16,0V153a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,120,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,96,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,120,232ZM177.3,80.77a8,8,0,0,1,2.33-11.07c15-9.79,26.87-4.75,35.51-1.06C223,72,227.76,74,235.63,68.89a8,8,0,0,1,8.74,13.41C237.88,86.53,232,88,226.69,88c-7,0-12.92-2.54-17.83-4.63C201,80,196.24,78,188.37,83.11A8,8,0,0,1,177.3,80.77Zm69.4,22.46a8,8,0,0,1-2.33,11.07C237.88,118.53,232,120,226.69,120c-7,0-12.92-2.54-17.83-4.63-7.87-3.36-12.62-5.38-20.49-.25a8,8,0,0,1-8.74-13.41c15-9.79,26.87-4.75,35.51-1.06,7.87,3.36,12.62,5.39,20.49.25A8,8,0,0,1,246.7,103.23Z"/></svg></span><span class="english">Hot</span><span class="tamil" lang="ta">சூடு</span></button>
@@ -117,8 +128,8 @@ button:focus-visible{outline:3px solid var(--accent)}
 <button class="tile positive" data-say="ஆம்"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg></span><span class="english">Yes</span><span class="tamil" lang="ta">ஆமாம்</span></button>
 <button class="tile negative" data-say="இல்லை"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg></span><span class="english">No</span><span class="tamil" lang="ta">இல்லை</span></button>
 <button class="tile urgent" data-say="எனக்கு உதவி வேண்டும்"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,129v39H48V128a80,80,0,0,1,80.61-80C172.72,48.33,208,84.89,208,129Z" opacity="0.2"/><path d="M120,16V8a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0Zm80,32a8,8,0,0,0,5.66-2.34l8-8a8,8,0,0,0-11.32-11.32l-8,8A8,8,0,0,0,200,48ZM50.34,45.66A8,8,0,0,0,61.66,34.34l-8-8A8,8,0,0,0,42.34,37.66Zm87,26.45a8,8,0,1,0-2.64,15.78C153.67,91.08,168,108.32,168,128a8,8,0,0,0,16,0C184,100.6,163.93,76.57,137.32,72.11ZM232,176v24a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V176a16,16,0,0,1,16-16V128a88,88,0,0,1,88-88h.68c48.15.36,87.33,40.29,87.33,89v31A16,16,0,0,1,232,176ZM56,160H200V129c0-40-32.05-72.71-71.45-73H128a72,72,0,0,0-72,72Zm160,40V176H40v24H216Z"/></svg></span><span class="english">Help</span><span class="tamil" lang="ta">உதவி</span></button>
-<button class="tile family" data-say="எனக்கு அப்பாவை பார்க்க வேண்டும்"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M192,96a64,64,0,1,1-64-64A64,64,0,0,1,192,96Z" opacity="0.2"/><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></span><span class="english">Appa</span><span class="tamil" lang="ta">அப்பா</span></button>
-<button class="tile family" data-say="எனக்கு சௌந்தரை பார்க்க வேண்டும்"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a95.76,95.76,0,0,1-31.8,71.37A72,72,0,0,0,128,160a40,40,0,1,0-40-40,40,40,0,0,0,40,40,72,72,0,0,0-64.2,39.37h0A96,96,0,1,1,224,128Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg></span><span class="english">Soundar</span><span class="tamil" lang="ta">சௌந்தர்</span></button>
+<button class="tile slot" disabled aria-label="Empty, for family photos"></button>
+<button class="tile comfort" onclick="show('taskScreen')"><span class="pic">🧩</span><span class="english">Practice</span><span class="tamil" lang="ta">பயிற்சி</span></button>
 <button class="tile urgent" data-say="என் வாய் உலர்ந்து இருக்கிறது"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,144a80,80,0,0,1-160,0c0-72,80-128,80-128S208,72,208,144Z" opacity="0.2"/><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L64.72,70.29C48.32,95,40,119.78,40,144a88,88,0,0,0,149.21,63.22l12.87,14.16a8,8,0,1,0,11.84-10.76ZM128,216a72.08,72.08,0,0,1-72-72c0-19.93,6.68-40.57,19.86-61.46L178.43,195.36A71.84,71.84,0,0,1,128,216ZM90,50.51a8,8,0,0,1-.27-11.31A247.8,247.8,0,0,1,123.41,9.45a8,8,0,0,1,9.18,0C136,11.83,216,68.7,216,144a88.08,88.08,0,0,1-3.15,23.4,8,8,0,0,1-7.71,5.88A7.79,7.79,0,0,1,203,173a8,8,0,0,1-5.59-9.83A72.55,72.55,0,0,0,200,144c0-57.24-55.48-105-72-118a252.23,252.23,0,0,0-26.66,24.23A8,8,0,0,1,90,50.51Z"/></svg></span><span class="english">Mouth Dry</span><span class="tamil" lang="ta">வாய் வறண்டிருக்கு</span></button>
 <button class="tile activity" onclick="openSudoku()"><span class="pic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,64V192a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H216A8,8,0,0,1,224,64Z" opacity="0.2"/><path d="M216,48H40A16,16,0,0,0,24,64V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM104,144V112h48v32Zm48,16v32H104V160ZM40,112H88v32H40Zm64-16V64h48V96Zm64,16h48v32H168Zm48-16H168V64h48ZM88,64V96H40V64ZM40,160H88v32H40Zm176,32H168V160h48v32Z"/></svg></span><span class="english">Sudoku</span><span class="tamil" lang="ta">சுடோகு</span></button>
 </div>
@@ -312,9 +323,17 @@ button:focus-visible{outline:3px solid var(--accent)}
 
 
 
+<div id="painScreen" class="page">
+<div class="sudokuHeader"><button class="backButton" onclick="show('mainScreen')">‹ Back</button><div class="sudokuTitle">Where does it hurt? <span lang="ta">எங்கே வலி?</span></div></div>
+<div id="warn" role="alert"></div>
+<div id="painGrid"><button class="tile" data-say="எனக்கு தலை வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><circle cx="50" cy="19" r="13" fill="#e02d3c"/></svg></span><span class="english">Head</span><span class="tamil" lang="ta">தலை</span></button><button class="tile" data-say="எனக்கு தொண்டை வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><circle cx="50" cy="36" r="13" fill="#e02d3c"/></svg></span><span class="english">Throat or nose</span><span class="tamil" lang="ta">தொண்டை</span></button><button class="tile" data-say="எனக்கு நெஞ்சு வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><circle cx="50" cy="55" r="13" fill="#e02d3c"/></svg></span><span class="english">Chest</span><span class="tamil" lang="ta">நெஞ்சு</span></button><button class="tile" data-say="எனக்கு வயிறு வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><circle cx="50" cy="75" r="13" fill="#e02d3c"/></svg></span><span class="english">Stomach</span><span class="tamil" lang="ta">வயிறு</span></button><button class="tile" data-say="எனக்கு முதுகு வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><path d="M50 42V86" stroke="#e02d3c" stroke-width="12" stroke-linecap="round"/></svg></span><span class="english">Back</span><span class="tamil" lang="ta">முதுகு</span></button><button class="tile" data-say="எனக்கு தோள் வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><circle cx="31" cy="50" r="13" fill="#e02d3c"/></svg></span><span class="english">Shoulder</span><span class="tamil" lang="ta">தோள்</span></button><button class="tile" data-say="எனக்கு கை வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><circle cx="20" cy="72" r="13" fill="#e02d3c"/></svg></span><span class="english">Arm</span><span class="tamil" lang="ta">கை</span></button><button class="tile" data-say="எனக்கு கால் வலிக்கிறது"><span class="pic"><svg class="ic" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#8b919c" stroke-width="9" stroke-linecap="round"><circle cx="50" cy="19" r="13"/><path d="M50 36V88M50 46L24 52L18 86M50 46L76 52L82 86M50 88L36 132M50 88L64 132"/></g><circle cx="40" cy="114" r="13" fill="#e02d3c"/></svg></span><span class="english">Leg</span><span class="tamil" lang="ta">கால்</span></button></div>
+</div>
+<div id="taskScreen" class="page">
+<div class="sudokuHeader"><button class="backButton" onclick="show('mainScreen')">‹ Back</button><button class="backButton" onclick="startTask('match')">Same picture</button><button class="backButton" onclick="startTask('listen')">Listen and touch</button></div>
+<div id="prompt"></div><div id="choices"></div>
+</div>
 <script>
   const clock = document.getElementById("clock");
-  const said = document.getElementById("said");
   let backToClock;
   function showTime() {
     const now = new Date();
@@ -344,15 +363,9 @@ button:focus-visible{outline:3px solid var(--accent)}
     tile.addEventListener("click", () => {
       document.querySelectorAll(".tile.on").forEach(t => t.classList.remove("on"));
       tile.classList.add("on");
-            document.getElementById("sayEn").textContent = tile.querySelector(".english").textContent;
-      document.getElementById("sayTa").textContent = tile.dataset.say;
       speakTamil(tile.dataset.say);
-      clock.hidden = true;
-      said.hidden = false;
       clearTimeout(backToClock);
       backToClock = setTimeout(() => {
-        said.hidden = true;
-        clock.hidden = false;
         tile.classList.remove("on");
       }, 10000);
     });
@@ -1013,6 +1026,51 @@ button:focus-visible{outline:3px solid var(--accent)}
 
   }
 
+
+  let painTimer;
+  function show(id) {
+    for (const name of ["mainScreen", "painScreen", "taskScreen", "sudokuScreen"])
+      document.getElementById(name).style.display = name === id ? "flex" : "none";
+    clearTimeout(painTimer);
+    document.getElementById("warn").textContent = "";
+    if (id === "painScreen") waitForPain();
+    if (id === "taskScreen") startTask("match");
+  }
+  function waitForPain() {
+    clearTimeout(painTimer);
+    painTimer = setTimeout(() => show("mainScreen"), 60000);
+  }
+  document.getElementById("painTile").addEventListener("click", () => show("painScreen"));
+  document.querySelectorAll("#painGrid .tile").forEach(t => t.addEventListener("click", () => {
+    const part = t.querySelector(".english").textContent;
+    document.getElementById("warn").textContent =
+      part === "Chest" ? "Chest pain: get a nurse now. At home, call 999." :
+      part === "Head" ? "Head pain: tell a nurse or doctor now." : "";
+    waitForPain();
+  }));
+
+  const things = [["🍌","வாழைப்பழம்"],["🔑","சாவி"],["🥄","கரண்டி"],["👓","கண்ணாடி"],["🌸","பூ"],["🏠","வீடு"],["🐄","மாடு"],["⚽","பந்து"]];
+  function startTask(kind) {
+    const [a, b] = [...things].sort(() => Math.random() - 0.5);
+    const prompt = document.getElementById("prompt");
+    const choices = document.getElementById("choices");
+    prompt.textContent = kind === "match" ? a[0] : "🔊";
+    prompt.onclick = () => speakTamil(a[1]);
+    choices.innerHTML = "";
+    if (kind === "listen") speakTamil(a[1]);
+    for (const item of [a, b].sort(() => Math.random() - 0.5)) {
+      const button = document.createElement("button");
+      button.textContent = item[0];
+      button.onclick = () => {
+        if (item !== a) { speakTamil(a[1]); return; }
+        button.classList.add("right");
+        choices.style.pointerEvents = "none";
+        speakTamil("சரி. " + a[1]);
+        setTimeout(() => { choices.style.pointerEvents = ""; if (document.getElementById("taskScreen").style.display === "flex") startTask(kind); }, 3000);
+      };
+      choices.appendChild(button);
+    }
+  }
 </script>
 
 
