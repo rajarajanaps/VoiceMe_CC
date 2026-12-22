@@ -1,5 +1,5 @@
 const CACHE_NAME =
-  "voiceme-v9";
+  "voiceme-v10";
 
 
 const FILES_TO_CACHE = [
