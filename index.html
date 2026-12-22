@@ -377,81 +377,22 @@ button:focus-visible{outline:3px solid var(--accent)}
   ===================================== */
 
   function speakTamil(text) {
-
-    if (
-      !(
-        "speechSynthesis"
-        in window
-      )
-    ) {
-
-      alert(
-        "Speech is not supported on this device."
-      );
-
-      return;
-    }
-
-
-    window
-      .speechSynthesis
-      .cancel();
-
-
-    const utterance =
-      new SpeechSynthesisUtterance(
-        text
-      );
-
-
-    const voices =
-      window
-      .speechSynthesis
-      .getVoices();
-
-
-    const tamilVoice =
-      voices.find(
-        voice =>
-          voice.lang
-          .toLowerCase()
-          === "ta-in"
-      )
-      ||
-      voices.find(
-        voice =>
-          voice.lang
-          .toLowerCase()
-          .startsWith("ta")
-      );
-
-
-    if (tamilVoice) {
-
-      utterance.voice =
-        tamilVoice;
-
-    }
-
-
-    utterance.lang =
-      "ta-IN";
-
-
-    utterance.rate =
-      0.84;
-
-
-    utterance.volume =
-      1;
-
-
-    window
-      .speechSynthesis
-      .speak(
-        utterance
-      );
-
+    if (!("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voices = synth.getVoices();
+    const tamil = voices.find(v => v.lang.toLowerCase() === "ta-in") || voices.find(v => v.lang.toLowerCase().startsWith("ta"));
+    if (tamil) utterance.voice = tamil;
+    utterance.lang = "ta-IN";
+    utterance.rate = 0.84;
+    window.currentUtterance = utterance;
+    clearTimeout(window.speakTimer);
+    const start = () => { synth.resume(); synth.speak(utterance); };
+    if (synth.speaking || synth.pending) {
+      // Safari can drop speech started straight after cancel()
+      synth.cancel();
+      window.speakTimer = setTimeout(start, 250);
+    } else start();
   }
 
 
@@ -1044,7 +985,7 @@ button:focus-visible{outline:3px solid var(--accent)}
   document.querySelectorAll("#painGrid .tile").forEach(t => t.addEventListener("click", () => {
     const part = t.querySelector(".english").textContent;
     document.getElementById("warn").textContent =
-      part === "Chest" ? "Chest pain: get a nurse now. At home, call 999." :
+      part === "Chest" ? "Chest pain: get a nurse now. At home, call 108 or 112." :
       part === "Head" ? "Head pain: tell a nurse or doctor now." : "";
     waitForPain();
   }));
